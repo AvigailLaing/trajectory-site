@@ -38,10 +38,10 @@
   h1 i, .how h2 i { font-style: italic; color: #cfe3d4; }
   .how h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1.02; }
   .how ol { margin-top: 34px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; counter-reset: n; }
-  .how li { list-style: none; counter-increment: n; background: #fff; border-radius: 22px; padding: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 28px rgba(0,0,0,.05); }
+  .how li { list-style: none; counter-increment: n; padding: 18px 0 0; border-top: 2px solid var(--ink); }
   .how li::before { content: counter(n); font-family: Advercase, Georgia, serif; font-size: 54px; line-height: 1; color: #2f5a3c; }
   .how li b { display: block; margin-top: 10px; font-size: 20px; }
-  .how li span { display: block; margin-top: 6px; font-size: 16px; color: var(--ink-2); }
+  .how li span { display: block; margin-top: 6px; font-size: 16px; color: var(--ink); }
   html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   @media (max-width: 640px) { nav .links { display: none; } }
   .brand { display: flex; align-items: center; gap: 10px; font-family: Advercase, Georgia, serif; font-size: 26px; text-decoration: none; }
@@ -53,9 +53,9 @@
   .btn.small { height: 42px; padding: 0 18px; font-size: 14px; }
   .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; padding: 56px 0 0; }
   h1 { font-size: clamp(44px, 7vw, 84px); line-height: .98; }
-  .lead { margin-top: 22px; font-size: 19px; line-height: 1.5; color: rgba(255,255,255,.82); max-width: 520px; }
+  .lead { margin-top: 22px; font-size: 19px; line-height: 1.5; color: #fff; max-width: 520px; }
   .cta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .fine { margin-top: 18px; font-size: 14px; color: rgba(255,255,255,.62); padding-bottom: 72px; max-width: 460px; }
+  .fine { margin-top: 18px; font-size: 14px; color: rgba(255,255,255,.85); padding-bottom: 72px; max-width: 460px; }
   .phone { border-radius: 44px; padding: 9px; background: #0b0b0c; box-shadow: 0 0 0 1.5px #2f3a32, 0 40px 90px rgba(0,0,0,.45); }
   .phone img { display: block; width: 100%; border-radius: 36px; }
   .devices { position: relative; margin-bottom: -120px; padding-left: 70px; }
@@ -74,22 +74,22 @@
   .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 56px 0; }
   .feature .phone { max-width: 320px; margin: 0 auto; }
   .feature.flip .shot { order: 2; }
-  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #2f5a3c; }
   .feature h3 { margin-top: 12px; font-size: clamp(30px, 4vw, 46px); line-height: 1.04; }
-  .feature p { margin-top: 16px; font-size: 18px; color: var(--ink-2); max-width: 460px; }
-  .quote { margin-top: 22px; padding: 16px 18px; border-radius: 18px; background: #fff; font-size: 16px; max-width: 460px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 28px rgba(0,0,0,.05); }
+  .feature p { margin-top: 16px; font-size: 18px; color: var(--ink); max-width: 460px; }
+  .quote { margin: 26px 0 0; padding: 4px 0 4px 18px; border-left: 3px solid #2f5a3c; font-size: 17px; line-height: 1.5; max-width: 470px; color: var(--ink); }
+  .quote .big { display: block; font-size: 28px; line-height: 1.1; margin-bottom: 8px; }
   .quote b.good { color: #007b2e; } .quote b.bad { color: #d21010; } .quote b.slip { color: var(--slip); }
   .band { background: var(--green); color: #fff; }
   .band h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1.02; max-width: 760px; }
   .steps { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-  .step { background: var(--green-2); border-radius: 22px; padding: 22px; }
-  .step small { font-size: 13px; font-weight: 700; color: var(--mint); }
+  .step { padding: 16px 0 0; border-top: 2px solid rgba(255,255,255,.5); }
+  .step small { font-size: 16px; font-weight: 700; color: #fff; }
   .step p { margin-top: 8px; font-size: 19px; font-weight: 550; line-height: 1.3; }
   .made { text-align: center; }
   .made h2 { font-size: clamp(30px, 4.4vw, 50px); line-height: 1.05; max-width: 760px; margin: 0 auto; }
-  .made p { margin: 18px auto 0; font-size: 18px; color: var(--ink-2); max-width: 560px; }
+  .made p { margin: 18px auto 0; font-size: 18px; color: var(--ink); max-width: 560px; }
   .made .cta { justify-content: center; }
-  footer { padding: 34px 0 44px; border-top: 1.5px solid var(--rule); font-size: 14px; color: var(--ink-2); }
+  footer { padding: 34px 0 44px; border-top: 1.5px solid var(--rule); font-size: 14px; color: var(--ink); }
   footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; justify-content: space-between; }
   footer a { text-underline-offset: 3px; }
   @media (max-width: 820px) {
@@ -160,27 +160,24 @@
     <div class="feature">
       <div class="shot"><div class="phone"><img loading="lazy" src="/img/headed.jpg" width="660" height="1434" alt="The Headed screen: one card for each part of your life, with behind or on track."></div></div>
       <div>
-        <p class="eyebrow">Where you’re headed</p>
-        <h3 class="serif">Know if you’re behind, in five seconds.</h3>
-        <p>One card for each part of your life. Behind or on track, getting better or slipping, and what a year at this pace adds up to, in your own words.</p>
-        <p class="quote"><b class="slip">Behind.</b> You planned 4 workouts a week. Lately it’s about 1. <b>What would move this today:</b> one workout.</p>
+        <h3 class="serif">Find out where you’re headed while there’s still time to change it.</h3>
+        <p>Every part of your life gets an honest read: where it lands by next December at the pace you’re going, said back to you in your own words. Then the smallest thing that would turn it around.</p>
+        <blockquote class="quote"><span class="serif big">By next December: about 9 books, not 24.</span>At this pace, a year from now looks exactly like today: “maybe a chapter a week”. <b>Turn it around:</b> 20 minutes of reading tonight.</blockquote>
       </div>
     </div>
 
     <div class="feature flip">
       <div class="shot"><div class="phone"><img loading="lazy" src="/img/tasks.jpg" width="660" height="1434" alt="The Tasks screen: a task with what doing it gets you and what skipping it costs."></div></div>
       <div>
-        <p class="eyebrow">Stakes on every task</p>
-        <h3 class="serif">See what each task is worth before you skip it.</h3>
-        <p>What doing it gets you and what skipping it costs, worked out from your own goals and your own week. Break any task into small steps and start a timer on the first one.</p>
-        <p class="quote"><b class="good">Do it →</b> School goes from 3h to 3h 45m of 5h this week.<br><b class="bad">Skip it →</b> It rolls over for a third day.</p>
+        <h3 class="serif">See where a task leads before you skip it.</h3>
+        <p>This week, this month and this year: what your life looks like if you do it, and if you don’t, written from your own goals. Then break it into tiny steps and start a timer on the first one.</p>
+        <blockquote class="quote"><span class="serif big">Finish the bio lab report.</span><b class="good">If you do it:</b> by the end of the month, “get an A in bio” is in reach, because the weeks before it actually happened.<br><b class="bad">If you don’t:</b> it gets harder than it had to be, because every week started a little behind.</blockquote>
       </div>
     </div>
 
     <div class="feature">
       <div class="shot"><div class="phone"><img loading="lazy" src="/img/score.jpg" width="660" height="1434" alt="The day’s score as a percent, with what was logged."></div></div>
       <div>
-        <p class="eyebrow">One honest number</p>
         <h3 class="serif">Your day, as a percent of your best.</h3>
         <p>Say or type what you did. Each thing gets a score from −5 to +5, and the day becomes one number. A missed day is a gap. Nothing resets, and you only ever compete with your own past.</p>
       </div>
@@ -189,8 +186,7 @@
 
   <section class="how" id="how">
     <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h2 class="serif" style="margin-top:12px">Three things, <i style="color:#2f5a3c">every day.</i></h2>
+      <h2 class="serif">Three things, <i style="color:#2f5a3c">every day.</i></h2>
       <ol>
         <li><b>Say what a good week looks like</b><span>Pick the parts of your life you’re building and what you’d do in a week you’re proud of. One minute, once.</span></li>
         <li><b>Log what you actually do</b><span>Talk, type or tap. Each thing gets a score, and your list ticks itself off as you go.</span></li>
