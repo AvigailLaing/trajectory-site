@@ -79,20 +79,61 @@
   .quote { margin: 26px 0 0; padding: 4px 0 4px 18px; border-left: 3px solid #2f5a3c; font-size: 17px; line-height: 1.5; max-width: 470px; color: var(--ink); }
   .quote .big { display: block; font-size: 28px; line-height: 1.1; margin-bottom: 8px; }
   .quote b.good { color: #007b2e; } .quote b.bad { color: #d21010; } .quote b.slip { color: var(--slip); }
-  .talk { background: var(--green); color: #fff; padding: 84px 0; }
-  .talk h2 { font-size: clamp(36px, 5.4vw, 62px); line-height: 1.02; max-width: 780px; }
-  .talk .lede { margin-top: 18px; font-size: 19px; max-width: 620px; color: rgba(255,255,255,.88); }
-  .player { margin-top: 36px; background: rgba(255,255,255,.07); border-radius: 26px; padding: 22px; max-width: 760px; }
-  .player .ptop { display: flex; align-items: center; gap: 16px; }
-  .player button { width: 64px; height: 64px; border-radius: 999px; border: 0; background: #fff; color: var(--green); font-size: 22px; cursor: pointer; flex: none; }
+  .day { background: var(--green); color: #fff; padding: 88px 0 96px; }
+  .day h2 { font-size: clamp(36px, 5.4vw, 62px); line-height: 1.02; max-width: 780px; }
+  .day .lede { margin-top: 18px; font-size: 19px; max-width: 640px; color: #fff; }
+  .tl { position: relative; margin-top: 48px; }
+  .tl::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: rgba(255,255,255,.28); }
+  .tl-row { position: relative; padding: 0 0 56px 38px; display: grid; gap: 22px; min-width: 0; }
+  .tl-row:last-child { padding-bottom: 0; }
+  .tl-row::before { content: ''; position: absolute; left: 0; top: 9px; width: 16px; height: 16px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px var(--green); }
+  .tl-copy, .tl-media { min-width: 0; }
+  .tl-time { font-family: Advercase, Georgia, serif; font-size: 30px; line-height: 1; color: var(--mint); }
+  .tl-copy h3 { margin-top: 10px; font-size: clamp(28px, 4vw, 40px); line-height: 1.05; }
+  .tl-copy p.sub { margin-top: 12px; font-size: 18px; color: #fff; max-width: 480px; }
+  .tl-copy .note { margin-top: 12px; font-size: 15px; font-weight: 600; color: var(--mint); max-width: 480px; }
+  .tl-copy .quote { color: #fff; border-left-color: var(--mint); margin-top: 20px; font-size: 16px; }
+  .tl-copy .quote b.good { color: #86efac; } .tl-copy .quote b.bad { color: #fca5a5; }
+  .tl-media .phone { max-width: 270px; }
+  .two { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .two .phone { width: 220px; border-radius: 30px; padding: 6px; }
+  .two .phone img { border-radius: 25px; }
+  .tl-copy .player { margin-top: 20px; }
+  .player { background: rgba(255,255,255,.09); border-radius: 24px; padding: 20px; max-width: 520px; }
+  .player .ptop { display: flex; align-items: center; gap: 14px; }
+  .player button { width: 60px; height: 60px; border-radius: 999px; border: 0; background: #fff; color: var(--green); font-size: 20px; cursor: pointer; flex: none; }
+  .player button:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
   .player .when { font-size: 14px; font-weight: 650; color: var(--mint); }
-  .player .what { font-family: Advercase, Georgia, serif; font-size: 26px; line-height: 1.1; }
-  .player .script { margin-top: 18px; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,.62); }
+  .player .what { font-family: Advercase, Georgia, serif; font-size: 24px; line-height: 1.1; }
+  .player .script { margin-top: 16px; font-size: 17px; line-height: 1.55; color: rgba(255,255,255,.62); }
   .player .script span.on { color: #fff; }
-  .talk .kinds { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 900px; }
-  .talk .kinds div { border-top: 2px solid rgba(255,255,255,.5); padding-top: 12px; font-size: 16px; }
-  .talk .kinds b { display: block; font-size: 17px; }
-  @media (max-width: 820px) { .talk .kinds { grid-template-columns: 1fr; } .player .what { font-size: 22px; } }
+  .player.clamp .script { max-height: 4.7em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+  .player.clamp.open .script { max-height: none; -webkit-mask-image: none; mask-image: none; }
+  .player .more { display: none; margin-top: 4px; min-height: 44px; padding: 0; width: auto; height: auto; border-radius: 0; background: none; color: var(--mint); font: inherit; font-size: 15px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+  .player.clamp .more { display: block; }
+  .alert { max-width: 340px; border-radius: 22px; padding: 12px 14px; background: rgba(245,245,243,.96); color: #0a0a0a; display: flex; gap: 11px; align-items: flex-start; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .alert .ico { flex: none; width: 38px; height: 38px; border-radius: 9px; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .alert .row1 { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 650; line-height: 1.25; }
+  .alert .row1 span { flex: none; font-weight: 500; color: #3f3f46; font-size: 13px; }
+  .alert p { margin-top: 2px; font-size: 15px; line-height: 1.3; }
+  .widget { width: 100%; width: 190px; aspect-ratio: 1; border-radius: 26px; background: linear-gradient(160deg, var(--green-2), #16231a); box-shadow: 0 0 0 1.5px #2f3a32, 0 18px 50px rgba(0,0,0,.4); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; flex: none; }
+  .widget b { display: block; font-family: Advercase, Georgia, serif; font-weight: 400; font-size: 52px; line-height: .9; }
+  .widget .d { font-size: 13px; font-weight: 650; color: var(--mint); margin-top: 3px; }
+  .widget p { font-size: 13.5px; line-height: 1.22; font-weight: 550; }
+  .tl-media .after { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--mint); }
+  @media (min-width: 900px) {
+    .two { flex-direction: row; align-items: flex-end; }
+    .tl::before { left: 50%; margin-left: -1px; }
+    .tl-row { grid-template-columns: 1fr 1fr; gap: 0 88px; padding: 0 0 72px; align-items: center; }
+    .tl-row::before { left: 50%; margin-left: -8px; top: 50%; margin-top: -8px; }
+    .tl-row:nth-child(even) .tl-copy { order: 2; }
+    .tl-row:nth-child(odd) .tl-copy { text-align: right; justify-self: end; }
+    .tl-row:nth-child(odd) .tl-copy .sub, .tl-row:nth-child(odd) .tl-copy .note, .tl-row:nth-child(odd) .tl-copy .quote { margin-left: auto; }
+    .tl-row:nth-child(odd) .tl-copy .quote { text-align: left; }
+    .tl-row:nth-child(odd) .tl-media { justify-self: start; }
+    .tl-row:nth-child(even) .tl-media { justify-self: end; }
+    .tl-row:nth-child(odd) .tl-copy .player { margin-left: auto; text-align: left; }
+  }
   .band { background: var(--green); color: #fff; }
   .band h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1.02; max-width: 760px; }
   .steps { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
@@ -131,7 +172,7 @@
         <svg width="34" height="34" viewBox="8 10 48 44" fill="none" aria-hidden="true"><path d="M14 46 C 26 44, 34 34, 50 18" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M14 46 C 28 46, 38 42, 50 36" stroke="#8fb99b" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/><circle cx="50" cy="18" r="4" fill="#fff"/></svg>
         Trajectory
       </a>
-      <span class="links"><a href="#features">Features</a><a href="#talk">Pep talks</a><a href="#how">How it works</a></span>
+      <span class="links"><a href="#features">Features</a><a href="#day">A day with it</a><a href="#how">How it works</a></span>
       <a class="btn white small" href="https://app.downloadtrajectory.com/">Open the web app</a>
     </nav>
   </div>
@@ -171,21 +212,105 @@
   </section>
 
 
-  <section class="talk" id="talk">
+  <section class="day" id="day">
     <div class="wrap">
-      <h2 class="serif">Hear what today can still become.</h2>
-      <p class="lede">A short talk, read to you, written from your own day. It says plainly where things slipped, then makes pulling them back feel doable, so you go to bed on track. Even if you’re months behind. Even if you lost most of today.</p>
-      <div class="player">
-        <div class="ptop">
-          <button id="play" aria-label="Play the sample talk">&#9654;</button>
-          <div><p class="when">Thursday, 3:30 PM · a day that got away</p><p class="what">What today can still become</p></div>
+      <h2 class="serif">A day with Trajectory.</h2>
+      <p class="lede">It keeps going all day, not just when you open it. Here is one ordinary Thursday, from the first talk to the last one. Press play on any of them.</p>
+      <div class="tl">
+      <div class="tl-row">
+        <div class="tl-copy">
+          <p class="tl-time">7:30 AM</p>
+          <h3 class="serif">Your day starts with a picture of tonight, already done.</h3>
+          <p class="sub">A short talk, read to you, about the day you could have: the two or three things that matter and why each one matters to you.</p>
         </div>
-        <p class="script" id="script"><span>It’s three thirty on Thursday, Maya.</span> <span>Let’s be honest about today.</span> <span>Two hours went to TikTok, and then a long nap.</span> <span>The lab report, the gym and your editing are all still untouched.</span> <span>If days like this keep happening, a year from now you’re still cramming the night before every test, and ten thousand subscribers is a late 2028 thing.</span> <span>But this day isn’t over.</span> <span>It doesn’t get to decide tonight.</span> <span>You have about ninety minutes that still count.</span> <span>Fifteen minutes of editing.</span> <span>Then the methods section of the lab report, three sentences at a time.</span> <span>Then legs at the gym.</span> <span>Picture getting into bed tonight with the report moving and your third workout done.</span> <span>Not a perfect day.</span> <span>A day you turned around.</span> <span>Start with the first one.</span> <span>Fifteen minutes.</span> <span>Right now.</span></p>
+        <div class="tl-media"><div class="player" data-player data-audio="">
+            <div class="ptop"><button type="button" aria-label="Play: the morning talk">&#9654;</button><div><p class="when">Thursday, 7:30 AM · the morning talk</p><p class="what">How today could go</p></div></div>
+            <p class="script"><span>Good morning, Maya.</span> <span>It’s seven thirty on Thursday.</span> <span>Picture tonight.</span> <span>The bio lab report is handed in, nothing hanging over you, and you’re in bed knowing today counted.</span> <span>You do your best work before noon, so that’s where we start.</span> <span>You told me big assignments freeze you until they’re in steps.</span> <span>So don’t think about the whole report.</span> <span>Write the methods section, three sentences.</span> <span>Then spend twenty minutes editing one video and post it, because a video that’s posted is the only kind that counts.</span> <span>Right now your best work is still sitting in a folder, and if nothing changes it’s still there next December.</span> <span>Today is one small way out of that.</span> <span>Tonight, read ten pages before bed.</span> <span>That’s all.</span> <span>You’ve got twenty-one days left in the year, and this is a good one to use.</span> <span>Open the doc and write the first sentence of the methods.</span> <span>Start there.</span></p>
+          </div></div>
       </div>
-      <div class="kinds">
-        <div><b>Morning</b>How today could go if you start now.</div>
-        <div><b>When the day slips</b>The version of today that still counts.</div>
-        <div><b>Night</b>Go to bed on track, with tomorrow’s first move decided.</div>
+      <div class="tl-row">
+        <div class="tl-copy">
+          <p class="tl-time">8:00 AM</p>
+          <h3 class="serif">Open it, and see where you’re headed.</h3>
+          <p class="sub">One sentence on where your life lands next December at this pace, and how many days are left in the year.</p>
+        </div>
+        <div class="tl-media"><div class="phone"><img loading="lazy" src="/img/day-home.jpg" width="660" height="1434" alt="Today: where you’re headed if nothing changes, with the days left in the year."></div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-copy">
+          <p class="tl-time">9:00 AM</p>
+          <h3 class="serif">The way back is already on your list. You didn’t press anything.</h3>
+          <p class="sub">Small moves for the places you’re drifting, sized to today, and each one says why it matters to you. Tick one off, or send it away.</p>
+        </div>
+        <div class="tl-media"><div class="phone"><img loading="lazy" src="/img/day-back.jpg" width="660" height="1434" alt="The Back on track card: small moves made for you, and this week’s habits."></div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-copy">
+          <p class="tl-time">12:00 PM</p>
+          <h3 class="serif">Before you skip a task, see what it does to your year.</h3>
+          <p class="sub">Open any task and it tells you what this week looks like if you do it, and if you don’t, in your own goals.</p>
+          <blockquote class="quote"><span class="serif big">Finish the bio lab report.</span><b class="good">If you do it:</b> the report is done by noon, and that’s one test you didn’t cram for.<br><b class="bad">If you don’t:</b> it hangs over your whole night, and you’re cramming it at midnight again.</blockquote>
+        </div>
+        <div class="tl-media"><div class="phone"><img loading="lazy" src="/img/day-task.jpg" width="660" height="1434" alt="A task with what doing it gets you and what skipping it costs."></div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-copy">
+          <p class="tl-time">3:30 PM</p>
+          <h3 class="serif">The day slipped. Hear what today can still become.</h3>
+          <p class="sub">No shame, no lecture. It says plainly what happened, then makes the version of tonight that still counts feel doable, so you go to bed on track.</p>
+        </div>
+        <div class="tl-media"><div class="player" data-player data-audio="">
+            <div class="ptop"><button type="button" aria-label="Play: what today can still become">&#9654;</button><div><p class="when">Thursday, 3:30 PM · a day that got away</p><p class="what">What today can still become</p></div></div>
+            <p class="script"><span>It’s three thirty on Thursday, Maya.</span> <span>Let’s be honest about today.</span> <span>Two hours went to TikTok, and then a long nap.</span> <span>The lab report, the gym and your editing are all still untouched.</span> <span>If days like this keep happening, a year from now you’re still cramming the night before every test, and ten thousand subscribers is a late 2028 thing.</span> <span>But this day isn’t over.</span> <span>It doesn’t get to decide tonight.</span> <span>You have about ninety minutes that still count.</span> <span>Fifteen minutes of editing.</span> <span>Then the methods section of the lab report, three sentences at a time.</span> <span>Then legs at the gym.</span> <span>Picture getting into bed tonight with the report moving and your third workout done.</span> <span>Not a perfect day.</span> <span>A day you turned around.</span> <span>Start with the first one.</span> <span>Fifteen minutes.</span> <span>Right now.</span></p>
+          </div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-copy">
+          <p class="tl-time">5:30 PM</p>
+          <h3 class="serif">When something goes quiet, your phone says so.</h3>
+          <p class="sub">One nudge about the one area that has drifted, with the small thing that turns it around. Only when something has really gone quiet.</p>
+        </div>
+        <div class="tl-media"><div class="alert" role="img" aria-label="Notification: YouTube has gone quiet. Nothing for 4 days. Edit one video for 20 minutes and post it turns it back around.">
+          <span class="ico" aria-hidden="true"><svg width="26" height="24" viewBox="8 10 48 44" fill="none"><path d="M14 46 C 26 44, 34 34, 50 18" stroke="#1a2a1e" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="18" r="4" fill="#1a2a1e"/></svg></span>
+          <div><div class="row1">YouTube has gone quiet <span>5:30 PM</span></div><p>Nothing for 4 days. Edit one video for 20 minutes and post it turns it back around.</p></div>
+        </div>
+        <p class="after">An example of the alert. Reminders come with the iPhone app, and only if you allow them.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-copy">
+          <p class="tl-time">9:00 PM</p>
+          <h3 class="serif">Tell it your day in thirty seconds, then go to bed on track.</h3>
+          <p class="sub">Say everything you did, in any order, and it gets split up and counted for you. Then a short talk on where today landed and the one thing that makes it count.</p>
+          <div class="player" data-player data-audio="">
+            <div class="ptop"><button type="button" aria-label="Play: the evening talk">&#9654;</button><div><p class="when">Thursday, 9:00 PM · go to bed on track</p><p class="what">Where today landed</p></div></div>
+            <p class="script"><span>It’s nine o’clock on Thursday, Maya.</span> <span>Let’s look at today honestly.</span> <span>You got up on time, took a walk with no phone, studied bio for fifty minutes and answered every email.</span> <span>That was a good day.</span> <span>Twenty minutes went to TikTok, and reading didn’t happen.</span> <span>That’s all right.</span> <span>It’s one gap, not a pattern.</span> <span>Now, so you can go to bed on track, do one small thing.</span> <span>You do your best work before noon, so decide tomorrow’s first move tonight.</span> <span>Open the lab report and write down the first three small steps.</span> <span>Don’t start them.</span> <span>Just write them.</span> <span>When you wake up, the hard part, deciding, is already done.</span> <span>That’s it.</span> <span>The day counted.</span> <span>Let it be done, and sleep well.</span></p>
+          </div>
+        </div>
+        <div class="tl-media"><div class="phone"><img loading="lazy" src="/img/day-night.jpg" width="660" height="1434" alt="The evening: Tell me your day, and the Go to bed on track talk."></div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-copy">
+          <p class="tl-time">Sunday, 5 PM</p>
+          <h3 class="serif">Sunday, you reset the week with it.</h3>
+          <p class="sub">A look back at how the week really went, then next week’s habits, a step up from where you are, not the whole plan.</p>
+          <div class="player" data-player data-audio="">
+            <div class="ptop"><button type="button" aria-label="Play: the Sunday reset">&#9654;</button><div><p class="when">Sunday, 5 PM · the weekly reset</p><p class="what">Next week, made for you</p></div></div>
+            <p class="script"><span>It’s Sunday at five, Maya.</span> <span>Time for a quick look back, then a clean start.</span> <span>This week you studied almost every day, you got to the gym, and you edited a video on most days, the first real streak your channel has had.</span> <span>Some days the scrolling won.</span> <span>That’s a normal week, and it’s a better one than a month ago.</span> <span>Here’s next week.</span> <span>Forty-five minutes of editing, four days.</span> <span>Thirty minutes of reading, four days.</span> <span>Forty-five minutes of studying, four days.</span> <span>A step up from where you really are, not the whole plan.</span> <span>Picture next Sunday with all three kept.</span> <span>Your folder is smaller, the report is behind you, and you’re keeping the reading going.</span> <span>There are eighteen days left in the year.</span> <span>Tomorrow morning, before noon, do the first forty-five minutes of editing.</span></p>
+          </div>
+        </div>
+        <div class="tl-media"><div class="phone"><img loading="lazy" src="/img/day-week.jpg" width="660" height="1434" alt="This week’s habits: small, realistic and ticked off from what you log."></div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-copy">
+          <p class="tl-time">Always</p>
+          <h3 class="serif">The days left in the year, on your home screen.</h3>
+          <p class="sub">The count of days left, and one sentence on where you’re headed, without opening the app.</p>
+        </div>
+        <div class="tl-media"><div class="two">
+          <div class="phone"><img loading="lazy" src="/img/day-days.jpg" width="660" height="1434" alt="The days-left screen: how many days remain in the year, and what pace does to when you get there."></div>
+          <div class="widget" role="img" aria-label="Widget mock: 21 days left. At this pace your best videos are still sitting in a folder next December."><div><b>21</b><p class="d">days left in 2026</p></div><p>At this pace your best videos are still sitting in a folder next December.</p></div>
+        </div><p class="after">The widget is coming with the iPhone app.</p></div>
+      </div>
       </div>
     </div>
   </section>
@@ -261,28 +386,51 @@
 </footer>
 <script>
 (() => {
-  const btn = document.getElementById('play');
-  const spans = [...document.querySelectorAll('#script span')];
-  const audioUrl = '';
-  let playing = false, audio = null, i = 0;
-  const light = (n) => spans.forEach((s, k) => s.classList.toggle('on', k <= n));
-  const stop = () => { playing = false; btn.innerHTML = '&#9654;'; btn.setAttribute('aria-label', 'Play the sample talk'); speechSynthesis?.cancel(); audio?.pause(); };
-  const sayNext = () => {
-    if (!playing || i >= spans.length) return stop();
-    const u = new SpeechSynthesisUtterance(spans[i].textContent);
-    const v = speechSynthesis.getVoices().filter((x) => x.lang.startsWith('en'));
-    u.voice = v.find((x) => /premium|enhanced|natural/i.test(x.name)) || v.find((x) => /Ava|Samantha|Google US/.test(x.name)) || v[0];
-    u.rate = 1.02; light(i); u.onend = () => { i += 1; sayNext(); };
-    speechSynthesis.speak(u);
-  };
-  btn.addEventListener('click', () => {
-    if (playing) return stop();
-    playing = true; btn.innerHTML = '&#10073;&#10073;'; btn.setAttribute('aria-label', 'Pause');
-    if (audioUrl) {
-      audio = audio || new Audio(audioUrl);
-      audio.ontimeupdate = () => light(Math.floor((audio.currentTime / (audio.duration || 1)) * spans.length));
-      audio.onended = stop; audio.play();
-    } else if ('speechSynthesis' in window) { if (i >= spans.length) i = 0; sayNext(); }
+  // Any number of players: <div data-player data-audio="url"> with a button and .script spans.
+  let current = null;
+  const players = [...document.querySelectorAll('[data-player]')].map((root) => {
+    const btn = root.querySelector('button');
+    const spans = [...root.querySelectorAll('.script span')];
+    const audioUrl = root.dataset.audio;
+    const label = btn.getAttribute('aria-label');
+    const more = document.createElement('button');
+    more.type = 'button'; more.className = 'more'; more.textContent = 'Read the whole talk';
+    root.classList.add('clamp'); root.appendChild(more);
+    more.addEventListener('click', () => { const o = root.classList.toggle('open'); more.textContent = o ? 'Show less' : 'Read the whole talk'; });
+    let playing = false, audio = null, i = 0, cur = null;
+    const light = (n) => spans.forEach((s, k) => s.classList.toggle('on', k <= n));
+    const stop = () => {
+      playing = false; btn.innerHTML = '&#9654;'; btn.setAttribute('aria-label', label);
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      if (cur) cur.onend = null;
+      if (audio) audio.pause();
+    };
+    const sayNext = () => {
+      if (!playing || i >= spans.length) { i = 0; return stop(); }
+      const u = cur = new SpeechSynthesisUtterance(spans[i].textContent);
+      const v = speechSynthesis.getVoices().filter((x) => x.lang.startsWith('en'));
+      u.voice = v.find((x) => /premium|enhanced|natural/i.test(x.name)) || v.find((x) => /Ava|Samantha|Google US/.test(x.name)) || v[0];
+      u.rate = 1.02; light(i); u.onend = () => { i += 1; sayNext(); };
+      speechSynthesis.speak(u);
+    };
+    const play = () => {
+      root.classList.add('open'); more.textContent = 'Show less';
+      playing = true; btn.innerHTML = '&#10073;&#10073;'; btn.setAttribute('aria-label', 'Pause');
+      if (audioUrl) {
+        audio = audio || new Audio(audioUrl);
+        audio.ontimeupdate = () => light(Math.min(spans.length - 1, Math.floor((audio.currentTime / (audio.duration || 1)) * spans.length)));
+        audio.onended = () => { stop(); audio.currentTime = 0; };
+        audio.play().catch(stop);
+      } else if ('speechSynthesis' in window) { speechSynthesis.cancel(); sayNext(); }
+      else stop();
+    };
+    btn.addEventListener('click', () => {
+      if (playing) return stop();
+      if (current && current !== api) current.stop();
+      current = api; play();
+    });
+    const api = { stop };
+    return api;
   });
 })();
 </script>
